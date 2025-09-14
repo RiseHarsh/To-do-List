@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <h2 class="logo">Task Manager</h2>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tasks">Tasks</a></li>
+        <li><a href="/tasks/new">Add Task</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="heading">
+      <h1>Welcome to Task Manager</h1>
+      <p>
+        Mark all the tasks you need to complete before their deadlines.  
+        Stay productive and keep everything organized in one place!
+      </p>
+      <div class="buttons">
+        <a href="/tasks">
+          <button class="btn">View Tasks</button>
+        </a>
+        <a href="/tasks/new">
+          <button class="btn">Add New Task</button>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <section class="stats">
+      <div class="stat-card">
+        <h3><%= ptasks %></h3>
+        <p>Pending Tasks</p>
+      </div>
+      <div class="stat-card">
+        <h3><%= ctasks %></h3>
+        <p>Completed Tasks</p>
+      </div>
+      <div class="stat-card">
+        <h3><%= itasks %></h3>
+        <p>InProgress Tasks</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 Task Manager | Built with ❤️</p>
+    </footer>
+  </body>
+</html>

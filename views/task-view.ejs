@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Tasks</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <h2 class="logo">Task Manager</h2>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/tasks">Tasks</a></li>
+        <li><a href="/tasks/new">Add Task</a></li>
+      </ul>
+    </nav>
+
+    <h1>Hey Welcome!,</h1>
+    <p>Please find below the list of all your tasks:</p>
+
+    <div class="container">
+      <% tasks.forEach(function(task) { %>
+      <div class="cards">
+        <!-- Task Header -->
+        <div class="task-header">
+          <h2><%= task.title %></h2>
+        </div>
+
+        <!-- Task Body -->
+        <div class="task-body">
+          <p><strong>Description:</strong> <%= task.description %></p>
+          <p>
+            <strong>Due Date:</strong>
+            <%= task.dueDate ? new Date(task.dueDate).toDateString() : 'N/A' %>
+          </p>
+          <p><strong>Priority:</strong> <%= task.priority %></p>
+          <p><strong>Status:</strong> <%= task.status %></p>
+        </div>
+
+        <!-- Task Footer (Actions) -->
+        <div class="task-actions">
+          <% if (task.status !== 'Completed') { %>
+          <form
+            action="/tasks/<%= task._id %>/complete"
+            method="POST"
+            style="display: inline"
+          >
+            <button class="vbtn" type="submit">Mark as Completed</button>
+          </form>
+          <% } %>
+
+          <form
+            action="/tasks/<%= task._id %>/edit"
+            method="GET"
+            style="display: inline"
+          >
+            <button class="vbtn">Edit</button>
+          </form>
+
+          <form
+            action="/tasks/<%= task._id %>?_method=DELETE"
+            method="POST"
+            style="display: inline"
+          >
+            <button class="vbtn" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+      <% }); %>
+    </div>
+  </body>
+</html>
